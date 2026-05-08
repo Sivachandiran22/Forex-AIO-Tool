@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free all-in-one Forex trading calculator. Calculate lot size, pip value, profit/loss, margin, and risk-reward ratio instantly.">
+  <meta name="keywords" content="forex calculator, lot size calculator, pip calculator, profit calculator, margin calculator, risk reward, forex trading tools">
+  <title>ForexCalc Pro — All-in-One Forex Trading Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body>
+
+<div class="bg-effects">
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+</div>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">FX</div>
+      <span class="logo-text">ForexCalc Pro</span>
+      <span class="logo-badge">FREE</span>
+    </a>
+    <div class="header-right">
+      <div class="live-badge"><span class="live-dot"></span> Live Tool</div>
+    </div>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <section class="hero">
+    <h1>All-in-One Forex Calculator</h1>
+    <p>Professional-grade trading calculators for lot size, pip value, profit/loss, margin, and risk management.</p>
+  </section>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="lot"><span class="tab-icon">📐</span> Lot Size</button>
+    <button class="tab-btn" data-tab="pip"><span class="tab-icon">💹</span> Pip Value</button>
+    <button class="tab-btn" data-tab="profit"><span class="tab-icon">💰</span> Profit/Loss</button>
+    <button class="tab-btn" data-tab="margin"><span class="tab-icon">🏦</span> Margin</button>
+    <button class="tab-btn" data-tab="risk"><span class="tab-icon">⚖️</span> Risk/Reward</button>
+    <button class="tab-btn" data-tab="swap"><span class="tab-icon">🔄</span> Pip to Price</button>
+  </nav>
+
+  <!-- ===== LOT SIZE CALCULATOR ===== -->
+  <section class="calc-panel active" id="panel-lot">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📐</span> Lot Size Calculator</div>
+          <div class="card-subtitle">Calculate the optimal position size based on your risk</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Account Balance</label>
+            <div class="input-wrapper">
+              <span class="prefix">$</span>
+              <input type="number" id="lot-balance" class="has-prefix" value="10000" placeholder="10000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Risk Percentage</label>
+            <div class="input-wrapper">
+              <input type="number" id="lot-risk" class="has-suffix" value="2" placeholder="2" step="0.1">
+              <span class="suffix">%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Currency Pair</label>
+            <select id="lot-pair">
+              <option value="EUR/USD">EUR/USD</option>
+              <option value="GBP/USD">GBP/USD</option>
+              <option value="USD/JPY">USD/JPY</option>
+              <option value="USD/CHF">USD/CHF</option>
+              <option value="AUD/USD">AUD/USD</option>
+              <option value="NZD/USD">NZD/USD</option>
+              <option value="USD/CAD">USD/CAD</option>
+              <option value="EUR/GBP">EUR/GBP</option>
+              <option value="EUR/JPY">EUR/JPY</option>
+              <option value="GBP/JPY">GBP/JPY</option>
+              <option value="XAU/USD">XAU/USD (Gold)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stop Loss (Pips)</label>
+            <input type="number" id="lot-sl" value="50" placeholder="50">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Currency</label>
+            <select id="lot-acct-currency">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <button class="btn-calculate" onclick="calcLot()">⚡ Calculate Lot Size</button>
+          </div>
+        </div>
+      </div>
+      <div class="card results-card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📊</span> Results</div>
+        </div>
+        <div class="result-main">
+          <div class="result-main-label">Recommended Lot Size</div>
+          <div class="result-main-value" id="lot-result">—</div>
+        </div>
+        <div class="result-item"><span class="result-label">Risk Amount</span><span class="result-value" id="lot-risk-amt">—</span></div>
+        <div class="result-item"><span class="result-label">Pip Value</span><span class="result-value" id="lot-pip-val">—</span></div>
+        <div class="result-item"><span class="result-label">Units</span><span class="result-value" id="lot-units">—</span></div>
+        <div class="result-item"><span class="result-label">Mini Lots</span><span class="result-value" id="lot-mini">—</span></div>
+        <div class="result-item"><span class="result-label">Micro Lots</span><span class="result-value" id="lot-micro">—</span></div>
+        <div class="info-box">
+          <span class="info-icon">💡</span>
+          <span>Standard Lot = 100,000 units. Always ensure your risk per trade stays between 1-3% of your account balance.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PIP VALUE CALCULATOR ===== -->
+  <section class="calc-panel" id="panel-pip">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">💹</span> Pip Value Calculator</div>
+          <div class="card-subtitle">Find out how much each pip is worth for your trade</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Currency Pair</label>
+            <select id="pip-pair">
+              <option value="EUR/USD">EUR/USD</option>
+              <option value="GBP/USD">GBP/USD</option>
+              <option value="USD/JPY">USD/JPY</option>
+              <option value="USD/CHF">USD/CHF</option>
+              <option value="AUD/USD">AUD/USD</option>
+              <option value="NZD/USD">NZD/USD</option>
+              <option value="USD/CAD">USD/CAD</option>
+              <option value="EUR/GBP">EUR/GBP</option>
+              <option value="EUR/JPY">EUR/JPY</option>
+              <option value="GBP/JPY">GBP/JPY</option>
+              <option value="XAU/USD">XAU/USD (Gold)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lot Size</label>
+            <select id="pip-lot-type">
+              <option value="standard">Standard (100K)</option>
+              <option value="mini">Mini (10K)</option>
+              <option value="micro">Micro (1K)</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="form-group" id="pip-custom-wrap" style="display:none;">
+            <label class="form-label">Custom Lot Size</label>
+            <input type="number" id="pip-custom-lot" value="1" step="0.01" placeholder="1.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number of Lots</label>
+            <input type="number" id="pip-lots" value="1" step="0.01" placeholder="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Currency</label>
+            <select id="pip-acct">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <button class="btn-calculate" onclick="calcPip()">⚡ Calculate Pip Value</button>
+          </div>
+        </div>
+      </div>
+      <div class="card results-card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📊</span> Results</div>
+        </div>
+        <div class="result-main">
+          <div class="result-main-label">Pip Value</div>
+          <div class="result-main-value" id="pip-result">—</div>
+        </div>
+        <div class="result-item"><span class="result-label">Per Standard Lot</span><span class="result-value" id="pip-std">—</span></div>
+        <div class="result-item"><span class="result-label">Per Mini Lot</span><span class="result-value" id="pip-mini">—</span></div>
+        <div class="result-item"><span class="result-label">Per Micro Lot</span><span class="result-value" id="pip-micro">—</span></div>
+        <div class="result-item"><span class="result-label">Total Units</span><span class="result-value" id="pip-units">—</span></div>
+        <div class="info-box">
+          <span class="info-icon">💡</span>
+          <span>For USD-quoted pairs (EUR/USD, GBP/USD), 1 pip = $10 per standard lot. For JPY pairs, 1 pip = 0.01 in price.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROFIT/LOSS CALCULATOR ===== -->
+  <section class="calc-panel" id="panel-profit">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">💰</span> Profit / Loss Calculator</div>
+          <div class="card-subtitle">Estimate potential profit or loss for your trade</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Currency Pair</label>
+            <select id="pnl-pair">
+              <option value="EUR/USD">EUR/USD</option>
+              <option value="GBP/USD">GBP/USD</option>
+              <option value="USD/JPY">USD/JPY</option>
+              <option value="USD/CHF">USD/CHF</option>
+              <option value="AUD/USD">AUD/USD</option>
+              <option value="NZD/USD">NZD/USD</option>
+              <option value="USD/CAD">USD/CAD</option>
+              <option value="EUR/GBP">EUR/GBP</option>
+              <option value="EUR/JPY">EUR/JPY</option>
+              <option value="GBP/JPY">GBP/JPY</option>
+              <option value="XAU/USD">XAU/USD (Gold)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trade Direction</label>
+            <select id="pnl-dir">
+              <option value="buy">Buy (Long)</option>
+              <option value="sell">Sell (Short)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lot Size</label>
+            <input type="number" id="pnl-lots" value="1" step="0.01" placeholder="1.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Entry Price</label>
+            <input type="number" id="pnl-entry" step="any" placeholder="1.08500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Exit Price</label>
+            <input type="number" id="pnl-exit" step="any" placeholder="1.09000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Currency</label>
+            <select id="pnl-acct">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <button class="btn-calculate" onclick="calcProfit()">⚡ Calculate Profit/Loss</button>
+          </div>
+        </div>
+      </div>
+      <div class="card results-card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📊</span> Results</div>
+        </div>
+        <div class="result-main">
+          <div class="result-main-label">Profit / Loss</div>
+          <div class="result-main-value" id="pnl-result">—</div>
+        </div>
+        <div class="result-item"><span class="result-label">Pips Gained/Lost</span><span class="result-value" id="pnl-pips">—</span></div>
+        <div class="result-item"><span class="result-label">Pip Value</span><span class="result-value" id="pnl-pipval">—</span></div>
+        <div class="result-item"><span class="result-label">Trade Value</span><span class="result-value" id="pnl-tradeval">—</span></div>
+        <div class="result-item"><span class="result-label">Price Change</span><span class="result-value" id="pnl-change">—</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARGIN CALCULATOR ===== -->
+  <section class="calc-panel" id="panel-margin">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🏦</span> Margin Calculator</div>
+          <div class="card-subtitle">Calculate the required margin for a position</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Currency Pair</label>
+            <select id="margin-pair">
+              <option value="EUR/USD">EUR/USD</option>
+              <option value="GBP/USD">GBP/USD</option>
+              <option value="USD/JPY">USD/JPY</option>
+              <option value="USD/CHF">USD/CHF</option>
+              <option value="AUD/USD">AUD/USD</option>
+              <option value="NZD/USD">NZD/USD</option>
+              <option value="USD/CAD">USD/CAD</option>
+              <option value="XAU/USD">XAU/USD (Gold)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lot Size</label>
+            <input type="number" id="margin-lots" value="1" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Leverage</label>
+            <select id="margin-leverage">
+              <option value="10">1:10</option>
+              <option value="20">1:20</option>
+              <option value="30">1:30</option>
+              <option value="50">1:50</option>
+              <option value="100" selected>1:100</option>
+              <option value="200">1:200</option>
+              <option value="500">1:500</option>
+              <option value="1000">1:1000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current Price</label>
+            <input type="number" id="margin-price" step="any" placeholder="1.08500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Currency</label>
+            <select id="margin-acct">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Balance</label>
+            <div class="input-wrapper">
+              <span class="prefix">$</span>
+              <input type="number" id="margin-balance" class="has-prefix" value="10000">
+            </div>
+          </div>
+          <div class="form-group full">
+            <button class="btn-calculate" onclick="calcMargin()">⚡ Calculate Margin</button>
+          </div>
+        </div>
+      </div>
+      <div class="card results-card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📊</span> Results</div>
+        </div>
+        <div class="result-main">
+          <div class="result-main-label">Required Margin</div>
+          <div class="result-main-value" id="margin-result">—</div>
+        </div>
+        <div class="result-item"><span class="result-label">Position Size</span><span class="result-value" id="margin-pos">—</span></div>
+        <div class="result-item"><span class="result-label">Leverage Used</span><span class="result-value" id="margin-lev">—</span></div>
+        <div class="result-item"><span class="result-label">Free Margin</span><span class="result-value" id="margin-free">—</span></div>
+        <div class="result-item"><span class="result-label">Margin Level</span><span class="result-value" id="margin-level">—</span></div>
+        <div class="info-box">
+          <span class="info-icon">⚠️</span>
+          <span>Margin level below 100% triggers a margin call. Keep it above 200% for safe trading.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RISK/REWARD CALCULATOR ===== -->
+  <section class="calc-panel" id="panel-risk">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">⚖️</span> Risk / Reward Calculator</div>
+          <div class="card-subtitle">Analyze the risk-to-reward ratio of your trade setup</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Entry Price</label>
+            <input type="number" id="rr-entry" step="any" placeholder="1.08500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stop Loss Price</label>
+            <input type="number" id="rr-sl" step="any" placeholder="1.08000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Take Profit Price</label>
+            <input type="number" id="rr-tp" step="any" placeholder="1.09500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trade Direction</label>
+            <select id="rr-dir">
+              <option value="buy">Buy (Long)</option>
+              <option value="sell">Sell (Short)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Balance</label>
+            <div class="input-wrapper">
+              <span class="prefix">$</span>
+              <input type="number" id="rr-balance" class="has-prefix" value="10000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lot Size</label>
+            <input type="number" id="rr-lots" value="1" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Currency Pair</label>
+            <select id="rr-pair">
+              <option value="EUR/USD">EUR/USD</option>
+              <option value="GBP/USD">GBP/USD</option>
+              <option value="USD/JPY">USD/JPY</option>
+              <option value="USD/CHF">USD/CHF</option>
+              <option value="AUD/USD">AUD/USD</option>
+              <option value="NZD/USD">NZD/USD</option>
+              <option value="USD/CAD">USD/CAD</option>
+              <option value="XAU/USD">XAU/USD (Gold)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <button class="btn-calculate" onclick="calcRisk()">⚡ Calculate Risk/Reward</button>
+          </div>
+        </div>
+      </div>
+      <div class="card results-card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📊</span> Results</div>
+        </div>
+        <div class="result-main">
+          <div class="result-main-label">Risk : Reward Ratio</div>
+          <div class="result-main-value" id="rr-result">—</div>
+        </div>
+        <div class="result-item"><span class="result-label">Risk (Pips)</span><span class="result-value" id="rr-risk-pips">—</span></div>
+        <div class="result-item"><span class="result-label">Reward (Pips)</span><span class="result-value" id="rr-reward-pips">—</span></div>
+        <div class="result-item"><span class="result-label">Risk Amount</span><span class="result-value loss" id="rr-risk-amt">—</span></div>
+        <div class="result-item"><span class="result-label">Reward Amount</span><span class="result-value profit" id="rr-reward-amt">—</span></div>
+        <div class="result-item"><span class="result-label">% of Balance at Risk</span><span class="result-value" id="rr-pct">—</span></div>
+        <!-- Visual risk/reward bar -->
+        <div style="margin-top:1rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-bottom:4px;">
+            <span>Risk</span><span>Reward</span>
+          </div>
+          <div style="height:10px;border-radius:5px;background:var(--bg-input);overflow:hidden;display:flex;">
+            <div id="rr-bar-risk" style="height:100%;background:var(--red);width:50%;transition:width 0.5s ease;"></div>
+            <div id="rr-bar-reward" style="height:100%;background:var(--green);width:50%;transition:width 0.5s ease;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PIP TO PRICE CALCULATOR ===== -->
+  <section class="calc-panel" id="panel-swap">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🔄</span> Pip to Price Converter</div>
+          <div class="card-subtitle">Convert pips to price movement and vice versa</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Currency Pair</label>
+            <select id="swap-pair">
+              <option value="EUR/USD">EUR/USD</option>
+              <option value="GBP/USD">GBP/USD</option>
+              <option value="USD/JPY">USD/JPY</option>
+              <option value="USD/CHF">USD/CHF</option>
+              <option value="AUD/USD">AUD/USD</option>
+              <option value="NZD/USD">NZD/USD</option>
+              <option value="USD/CAD">USD/CAD</option>
+              <option value="EUR/GBP">EUR/GBP</option>
+              <option value="EUR/JPY">EUR/JPY</option>
+              <option value="GBP/JPY">GBP/JPY</option>
+              <option value="XAU/USD">XAU/USD (Gold)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Conversion Direction</label>
+            <select id="swap-direction">
+              <option value="pip2price">Pips → Price</option>
+              <option value="price2pip">Price → Pips</option>
+            </select>
+          </div>
+          <div class="form-group" id="swap-pips-wrap">
+            <label class="form-label">Number of Pips</label>
+            <input type="number" id="swap-pips" value="50" step="0.1" placeholder="50">
+          </div>
+          <div class="form-group" id="swap-price-wrap" style="display:none;">
+            <label class="form-label">Price Movement</label>
+            <input type="number" id="swap-price" step="any" placeholder="0.00500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Base Price (Optional)</label>
+            <input type="number" id="swap-base" step="any" placeholder="1.08500">
+          </div>
+          <div class="form-group full">
+            <button class="btn-calculate" onclick="calcSwap()">⚡ Convert</button>
+          </div>
+        </div>
+      </div>
+      <div class="card results-card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📊</span> Results</div>
+        </div>
+        <div class="result-main">
+          <div class="result-main-label">Conversion Result</div>
+          <div class="result-main-value" id="swap-result">—</div>
+        </div>
+        <div class="result-item"><span class="result-label">Pip Size</span><span class="result-value" id="swap-pipsize">—</span></div>
+        <div class="result-item"><span class="result-label">Price Movement</span><span class="result-value" id="swap-move">—</span></div>
+        <div class="result-item"><span class="result-label">Target Price (Up)</span><span class="result-value profit" id="swap-up">—</span></div>
+        <div class="result-item"><span class="result-label">Target Price (Down)</span><span class="result-value loss" id="swap-down">—</span></div>
+
+        <!-- Quick reference -->
+        <div style="margin-top:1.5rem;">
+          <div class="card-title" style="font-size:0.9rem;margin-bottom:0.5rem;"><span class="icon">📋</span> Pip Size Reference</div>
+          <table class="ref-table">
+            <thead><tr><th>Pair Type</th><th>1 Pip</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Most pairs</td><td>0.0001</td><td>EUR/USD, GBP/USD</td></tr>
+              <tr><td>JPY pairs</td><td>0.01</td><td>USD/JPY, EUR/JPY</td></tr>
+              <tr><td>Gold (XAU/USD)</td><td>0.10</td><td>XAU/USD</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>ForexCalc Pro — Free All-in-One Forex Trading Calculator</p>
+  <p style="margin-top:4px;">Built for traders, by traders. Calculations are estimates — always verify with your broker.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
